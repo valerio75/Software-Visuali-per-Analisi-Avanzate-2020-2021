@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_corso2_sheet1_summary",
+  "source_file": "Corso2.sas",
+  "source_blob_sha": "54c498ac6ce538fe42a6637621390f8e40eadb46",
+  "source_commit": "ee33106f635468911a68367f15ba8ac44eab1c51",
+  "notes": "Same walkthrough over the eu_sport_trade sheet; xlsx libname replaced with a directory libname and a 20-row inline mock of sheet1."
+}

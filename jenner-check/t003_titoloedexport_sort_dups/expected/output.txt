@@ -1,0 +1,33 @@
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     1
+
+                                    geo_                       Sport_       Amt_      Amt_
+                             Obs    code    Country    year    Product     Import    Export
+
+                              1      IT      Italy     2016    Bicycles     5600       8700
+                              2      IT      Italy     2015    Bicycles     5200       8100
+                              3      IT      Italy     2016    Footwear     4300      10100
+                              4      IT      Italy     2015    Footwear     4100       9800
+                              5      IT      Italy     2015    Skis         1350       3600
+                              6      IT      Italy     2015    Skis         1350       3600
+                              7      IT      Italy     2014    Skis         1200       3400
+
+
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     2
+
+                                    geo_                       Sport_      Amt_      Amt_
+                             Obs    code    Country    year    Product    Import    Export
+
+                              1      DE     Germany    2015     Skis       2400      2100
+                              2      IT     Italy      2015     Skis       1350      3600
+
+
+                                              Dati senza chiavi duplicate         05:22 Tuesday, December 15, 2026     3
+
+                                    geo_                       Sport_       Amt_      Amt_
+                             Obs    code    Country    year    Product     Import    Export
+
+                              1      DE     Germany    2014    Skis         2200      1900
+                              2      ES     Spain      2014    Footwear     2100      3300
+                              3      FR     France     2014    Skis         3100      2800
+                              4      IT     Italy      2014    Skis         1200      3400
+

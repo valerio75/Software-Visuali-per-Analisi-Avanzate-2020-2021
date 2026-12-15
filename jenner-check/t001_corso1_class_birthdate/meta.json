@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_corso1_class_birthdate",
+  "source_file": "Corso1.sas",
+  "source_blob_sha": "48af095724f72cf974f16c92aa9154514b6cbf60",
+  "source_commit": "ee33106f635468911a68367f15ba8ac44eab1c51",
+  "notes": "CONTENTS/PRINT/MEANS/UNIVARIATE/FREQ walkthrough; libcorso.class_birthdate mocked with 19 inline rows, libname pointed at the bundle dir."
+}

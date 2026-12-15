@@ -1,0 +1,110 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Mock of the eu_sport_trade.xlsx sheet1 (libxls.sheet1), 20 rows */
+4          libname libxls ".";
+NOTE: Libref LIBXLS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_d1b0d863a5204bb5b1fb25b1db1ef6ac
+5          data libxls.sheet1;
+6            input geo_code $ Country : $12. year Sport_Product : $14. Amt_Import Amt_Export;
+7            datalines;
+28         ;
+29         run;
+
+NOTE: The data set LIBXLS.SHEET1 has 20 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         /*
+32         	Ordinamento dei dati per Amt_Import e amt_export
+33         	Filtro per i geo_code = IT
+34         */
+35         PROC SORT DATA=libxls.sheet1 out=sheet_ordinato;
+36         	BY descending Amt_Import descending amt_export;
+37         	where geo_code="IT";
+38         RUN;
+NOTE: There were 7 observations read from the data set LIBXLS.SHEET1.
+      WHERE geo_code='IT';
+NOTE: The data set WORK.SHEET_ORDINATO has 7 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+39
+40         /*
+41         	Stampa le righe ordinate
+42         */
+43         proc print data=work.sheet_ordinato(obs=20);
+44         run;
+
+NOTE: There were 7 observations read from the data set WORK.SHEET_ORDINATO.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46         /*
+47         Rimozione delle righe duplicate
+48         */
+49         proc sort data=libxls.sheet1  out=test_clean
+50                   noduprecs
+51                   dupout=test_dups;
+52             by _all_;
+53         run;
+NOTE: There were 20 observations read from the data set LIBXLS.SHEET1.
+NOTE: 2 duplicate observations were output to DUPOUT dataset.
+NOTE: 2 duplicate observations were deleted.
+NOTE: The data set WORK.TEST_CLEAN has 18 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54
+55         /*
+56         	Stampa le righe duplicate
+57         */
+58         proc print data=test_dups   (obs=20);
+59         run;
+
+NOTE: There were 2 observations read from the data set WORK.TEST_DUPS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61         /*
+62         Rimozione delle chiavi duplicate per la variabile geo_code
+63         */
+64         proc sort data=libxls.sheet1  out=test_clean
+65                   dupout=test_dups
+66                   nodupkey;
+67             by geo_code;
+68         run;
+NOTE: There were 20 observations read from the data set LIBXLS.SHEET1.
+NOTE: 16 duplicate observations were output to DUPOUT dataset.
+NOTE: 16 observations with duplicate key values were deleted.
+NOTE: The data set WORK.TEST_CLEAN has 4 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         proc print data=test_clean(obs=10);
+71         title "Dati senza chiavi duplicate";
+72         run;
+
+NOTE: There were 4 observations read from the data set WORK.TEST_CLEAN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
