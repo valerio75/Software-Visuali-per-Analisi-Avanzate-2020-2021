@@ -1,0 +1,93 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Mock of libcorso.class_birthdate (EPG1V2 course data), 19 rows */
+4          libname libcorso ".";
+NOTE: Libref LIBCORSO was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_597b9fca4ab44a02a82e686b5fe7dde7
+5          data libcorso.class_birthdate;
+6            input Name $ Sex $ Age Height Weight Birthdate : date9.;
+7            format Birthdate date9.;
+8            datalines;
+28         ;
+29         run;
+
+NOTE: The data set LIBCORSO.CLASS_BIRTHDATE has 19 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         proc contents data=libcorso.class_birthdate;
+32         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         *Stampa tutte le righe;
+35         proc print data=libcorso.class_birthdate;
+36         run;
+
+NOTE: There were 19 observations read from the data set LIBCORSO.CLASS_BIRTHDATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37
+38         *Stampa le prime 10 righe;
+39         proc print data=libcorso.class_birthdate(obs=10);
+40         run;
+
+NOTE: There were 10 observations read from the data set LIBCORSO.CLASS_BIRTHDATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41
+42         *Stampa solo sex, age e birthdat delle prime 10 righe;
+43         proc print data=libcorso.class_birthdate(obs=10);
+44         var sex age Birthdate;
+45         run;
+
+NOTE: There were 10 observations read from the data set LIBCORSO.CLASS_BIRTHDATE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         *Proc Means;
+48         proc means data=libcorso.class_birthdate;
+49         var height weight;
+50         run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         *Proc Univariate;
+53         proc univariate data=libcorso.class_birthdate;
+54         var height weight;
+55         run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+56
+57         *Proc Freq;
+58         proc freq data=libcorso.class_birthdate;
+59         tables sex height weight;
+60         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

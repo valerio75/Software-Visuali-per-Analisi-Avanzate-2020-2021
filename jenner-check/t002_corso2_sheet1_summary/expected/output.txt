@@ -1,0 +1,246 @@
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        LIBXLS.SHEET1          Observations          20
+                          Member Type          DATA                   Variables             6
+                          Engine               PARQUET                Indexes               0
+                          Created              12/15/2026 05:22:47    Observation Length    64
+                          Last Modified        12/15/2026 05:22:47    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                         Data Set Page Size  8192
+                                         Max Obs per Page    127
+                                         Filename            ././sheet1.parquet
+                                         Release Created     1.5.141
+                                         Host Created        LINUX
+                                         Inode Number        3704742
+                                         Access Permission   rw-r--r--
+                                         File Size (bytes)   4803
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                           #    Variable         Type    Len
+
+                                           6    Amt_Export       Num       8
+                                           5    Amt_Import       Num       8
+                                           2    Country          Char     12
+                                           1    geo_code         Char      8
+                                           4    Sport_Product    Char     14
+                                           3    year             Num       8
+
+
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     2
+
+                                    geo_                       Sport_       Amt_      Amt_
+                             Obs    code    Country    year    Product     Import    Export
+
+                               1     IT      Italy     2014    Skis         1200       3400
+                               2     IT      Italy     2015    Skis         1350       3600
+                               3     IT      Italy     2015    Bicycles     5200       8100
+                               4     IT      Italy     2015    Footwear     4100       9800
+                               5     IT      Italy     2016    Bicycles     5600       8700
+                               6     IT      Italy     2016    Footwear     4300      10100
+                              19     IT      Italy     2015    Skis         1350       3600
+
+
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     3
+
+                                    geo_                       Sport_       Amt_      Amt_
+                             Obs    code    Country    year    Product     Import    Export
+
+                               1     IT     Italy      2014    Skis         1200       3400
+                               2     IT     Italy      2015    Skis         1350       3600
+                               3     IT     Italy      2015    Bicycles     5200       8100
+                               4     IT     Italy      2015    Footwear     4100       9800
+                               5     IT     Italy      2016    Bicycles     5600       8700
+                               6     IT     Italy      2016    Footwear     4300      10100
+                               7     DE     Germany    2014    Skis         2200       1900
+                               8     DE     Germany    2015    Skis         2400       2100
+                               9     DE     Germany    2015    Bicycles     9100       7600
+                              10     DE     Germany    2016    Bicycles     9500       7900
+
+
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     4
+
+                                                 Obs    Country    year
+
+                                                   1    Italy      2014
+                                                   2    Italy      2015
+                                                   3    Italy      2015
+                                                   4    Italy      2015
+                                                   5    Italy      2016
+                                                   6    Italy      2016
+                                                   7    Germany    2014
+                                                   8    Germany    2015
+                                                   9    Germany    2015
+                                                  10    Germany    2016
+
+
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     5
+
+                                                  The MEANS Procedure
+
+                   Variable       N            Mean         Std Dev         Minimum          Maximum
+                   ---------------------------------------------------------------------------------
+                   Amt_Import    20    3662.5000000    2410.4965092    1200.0000000     9500.0000000
+                   Amt_Export    20    4625.0000000    2849.0303059    1900.0000000    10100.0000000
+                   ---------------------------------------------------------------------------------
+
+
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     6
+
+                                                The UNIVARIATE Procedure
+                                                 Variable:  Amt_Import
+
+                                                        Moments
+
+                            N                          20    Sum Weights                 20
+                            Mean                   3662.5    Sum Observations         73250
+                            Std Deviation      2410.49651    Variance            5810493.42
+                            Skewness           1.34309444    Kurtosis            1.23671811
+                            Uncorrected SS      378677500    Corrected SS         110399375
+                            Coeff Variation    65.8156043    Std Error Mean      539.003405
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     3662.500     Std Deviation               2410
+                                 Median   2750.000     Variance                 5810493
+                                 Mode     1350.000     Range                       8300
+                                                       Interquartile Range         2750
+
+                         Note: The mode displayed is the smallest of 2 modes with a count of 2.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  6.794948    Pr > |t|    <.0001
+                                    Sign           M        10    Pr >= |M|   <.0001
+                                    Signed Rank    S       105    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max          9500
+                                                 99%               9500
+                                                 95%               9300
+                                                 90%               7650
+                                                 75% Q3            4750
+                                                 50% Median        2750
+                                                 25% Q1            2000
+                                                 10%               1350
+                                                 5%                1275
+                                                 1%                1200
+                                                 0% Min            1200
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                           1200        1         5200        3
+                                           1350       19         5600        5
+                                           1350        2         6200       13
+                                           1800       17         9100        9
+                                           1900       18         9500       10
+
+
+
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     7
+
+                                                The UNIVARIATE Procedure
+                                                 Variable:  Amt_Export
+
+                                                        Moments
+
+                            N                          20    Sum Weights                 20
+                            Mean                     4625    Sum Observations         92500
+                            Std Deviation      2849.03031    Variance            8116973.68
+                            Skewness            0.9243459    Kurtosis            -0.8175266
+                            Uncorrected SS      582035000    Corrected SS         154222500
+                            Coeff Variation    61.6006553    Std Error Mean      637.062543
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     4625.000     Std Deviation               2849
+                                 Median   3425.000     Variance                 8116974
+                                 Mode     2100.000     Range                       8200
+                                                       Interquartile Range         5300
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  7.259884    Pr > |t|    <.0001
+                                    Sign           M        10    Pr >= |M|   <.0001
+                                    Signed Rank    S       105    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         10100
+                                                 99%              10100
+                                                 95%               9950
+                                                 90%               9250
+                                                 75% Q3            7750
+                                                 50% Median        3425
+                                                 25% Q1            2450
+                                                 10%               2100
+                                                 5%                2000
+                                                 1%                1900
+                                                 0% Min            1900
+
+
+                                                  Extreme Observations
+ 
+                                         ----Lowest----        ----Highest----
+ 
+                                         Value      Obs         Value      Obs
+
+                                          1900        7          7900       10
+                                          2100       20          8100        3
+                                          2100       17          8700        5
+                                          2100        8          9800        4
+                                          2300       18         10100        6
+
+
+                                                   The Jenner System              05:22 Tuesday, December 15, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                              Country    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              France            4       20.00             4        20.00
+                              Germany           5       25.00             9        45.00
+                              Italy             7       35.00            16        80.00
+                              Spain             4       20.00            20       100.00
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2014           4       20.00             4        20.00
+                               2015          11       55.00            15        75.00
+                               2016           5       25.00            20       100.00
